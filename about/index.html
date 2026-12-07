@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+  <meta name="description" content="About Junyu Li — background, research stack, contact, and blog notes." />
+  <meta name="author" content="Junyu Li" />
+  <meta name="theme-color" content="#FCFCFD" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('junyu-site-theme') || 'system';
+        var resolved = stored === 'system'
+          ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+          : stored;
+        document.documentElement.classList.toggle('dark', resolved === 'dark');
+        document.documentElement.dataset.theme = stored;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', resolved === 'dark' ? '#0B0B10' : '#FCFCFD');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../academic.css" />
+  <script src="../content.js" defer></script>
+  <script src="../academic-content.js" defer></script>
+  <script src="../site.js" defer></script>
+  <title>About | Junyu's Blog</title>
+</head>
+<body data-root="..">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <div class="page-shell">
+    <header class="site-header" id="top">
+      <a class="brand" href="../" aria-label="Junyu's Blog home">
+        <span class="brand-name" data-i18n="brandName">Junyu's Blog<span class="brand-dot" aria-hidden="true">.</span></span>
+      </a>
+
+      <div class="header-right">
+        <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+          <a href="../blog/" data-i18n="navBlog">Blog</a>
+          <a href="../academic/" data-i18n="navAcademic">Academic</a>
+          <a class="is-current" href="./" data-i18n="navAbout">About</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="icon-chip-btn icon-only-btn" href="../blog/#search" aria-label="Search blog" title="Search blog">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+          </a>
+
+          <button class="icon-chip-btn" id="language-toggle" type="button" aria-label="Switch to Chinese">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" />
+              <path d="M2.5 12h19M12 2.5a14 14 0 0 1 0 19M12 2.5a14 14 0 0 0 0 19" />
+            </svg>
+            <span class="lang-label">中文</span>
+          </button>
+
+          <button class="icon-chip-btn icon-only-btn" id="theme-toggle" type="button" aria-label="Theme: System" title="Theme: System">
+            <svg class="ui-icon theme-icon theme-icon-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="12" rx="2" />
+              <path d="M8 20h8M12 16v4" />
+            </svg>
+            <svg class="ui-icon theme-icon theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg class="ui-icon theme-icon theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+            </svg>
+          </button>
+
+          <button class="nav-toggle icon-chip-btn" aria-expanded="false" aria-controls="primary-nav" type="button" data-i18n="menu">Menu</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="doc-layout">
+        <aside class="toc-sidebar animate-enter" id="sidebar" aria-label="Table of contents">
+          <div class="toc-card">
+            <h2 class="toc-heading" data-i18n="tocTitle">TABLE OF CONTENTS</h2>
+            <ul class="toc-list" id="toc-nav">
+              <li><a class="toc-link is-active" href="#bio" data-toc="bio" data-i18n="aboutBioTitle">Bio</a></li>
+              <li><a class="toc-link" href="#tools" data-toc="tools" data-i18n="toolsTitle">Tools</a></li>
+              <li><a class="toc-link" href="#contact" data-toc="contact" data-i18n="navContact">Contact</a></li>
+              <li><a class="toc-link" href="#site" data-toc="site" data-i18n="siteInfoTitle">About This Blog</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="doc-content animate-enter" id="content">
+          <div id="content-header" class="page-head">
+            <h1 class="page-title" data-i18n="navAbout">About</h1>
+            <p class="page-subtitle" data-i18n="aboutSubtitle">Junyu Li (李俊宇) · Statistics undergraduate &amp; researcher</p>
+          </div>
+
+          <section class="doc-section" id="bio" aria-labelledby="bio-title">
+            <h2 class="doc-heading" id="bio-title"><span data-i18n="aboutBioTitle">Bio</span><a class="anchor" href="#bio" aria-label="Link to Bio">#</a></h2>
+            <p class="lead-copy" data-i18n="heroNote">I'm a statistics undergraduate at Anhui University of Finance and Economics. I study how intelligent systems learn from feedback, allocate computation, and make decisions under uncertainty.</p>
+            <p class="body-copy" data-i18n="aboutPhilosophy">My research sits between statistical learning and operations research: I am interested in the decisions around a model as much as the predictions it produces—what to learn, when to reason, and which feedback to trust.</p>
+            <p class="body-copy" data-i18n="aboutBlogMotivation">I keep this blog to document ongoing research ideas, reproducible experiments, and engineering tools in the open—capturing the intermediate lessons that rarely fit into a formal manuscript.</p>
+
+            <div class="cta-row">
+              <a class="soft-btn" href="../blog/">
+                <span data-i18n="readBlog">Read blog</span>
+                <svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+              </a>
+              <a class="soft-btn" href="../academic/">
+                <span data-i18n="academicProfile">Academic profile</span>
+                <svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+              </a>
+              <a class="soft-btn" href="../assets/Junyu_Li_CV.pdf" download="Junyu_Li_CV.pdf">
+                <svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></svg>
+                <span data-i18n="downloadCV">Download CV</span>
+              </a>
+            </div>
+          </section>
+
+          <section class="doc-section" id="tools" aria-labelledby="tools-title">
+            <h2 class="doc-heading" id="tools-title"><span data-i18n="toolsTitle">Tools</span><a class="anchor" href="#tools" aria-label="Link to Tools">#</a></h2>
+            <p class="section-intro" data-i18n="toolsIntro">Core languages and platforms used across my research experiments and open-source projects.</p>
+
+            <div class="axi-card tools-panel">
+              <div class="tools-panel-title" data-i18n="toolsStackHeading">Research &amp; Engineering Stack</div>
+              <div class="tools-grid">
+                <a class="tool-item" href="https://pytorch.org/">
+                  <div class="tool-icon" aria-hidden="true">Py</div>
+                  <div class="tool-meta">
+                    <div class="tool-name">Python &amp; PyTorch</div>
+                    <div class="tool-desc" data-i18n="toolPythonDesc">Modeling, pruning &amp; experiments</div>
+                  </div>
+                </a>
+
+                <a class="tool-item" href="https://fastapi.tiangolo.com/">
+                  <div class="tool-icon" aria-hidden="true">FA</div>
+                  <div class="tool-meta">
+                    <div class="tool-name">FastAPI</div>
+                    <div class="tool-desc" data-i18n="toolFastapiDesc">Research APIs &amp; Kronos Hub</div>
+                  </div>
+                </a>
+
+                <a class="tool-item" href="https://www.typescriptlang.org/">
+                  <div class="tool-icon" aria-hidden="true">TS</div>
+                  <div class="tool-meta">
+                    <div class="tool-name">TypeScript</div>
+                    <div class="tool-desc" data-i18n="toolTsDesc">Web apps &amp; SpaceRisk</div>
+                  </div>
+                </a>
+
+                <a class="tool-item" href="https://pages.github.com/">
+                  <div class="tool-icon" aria-hidden="true">GH</div>
+                  <div class="tool-meta">
+                    <div class="tool-name">GitHub Pages</div>
+                    <div class="tool-desc" data-i18n="toolPagesDesc">Zero-build static publishing</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <section class="doc-section" id="contact" aria-labelledby="contact-title">
+            <h2 class="doc-heading" id="contact-title"><span data-i18n="navContact">Contact</span><a class="anchor" href="#contact" aria-label="Link to Contact">#</a></h2>
+            <div class="axi-card contact-card">
+              <p class="contact-headline" data-i18n="contactTitle">Good research starts with a conversation.</p>
+              <p class="contact-copy" data-i18n="contactText">I'm happy to discuss research ideas, collaborations, and opportunities in machine learning and decision-making.</p>
+              <a class="email-link" href="mailto:ljylikezmn999@gmail.com">ljylikezmn999@gmail.com <span aria-hidden="true">↗</span></a>
+              <div class="contact-actions">
+                <button type="button" class="soft-btn copy-button" id="copy-email" data-i18n="copyEmail">Copy email</button>
+                <a class="soft-btn" href="https://github.com/b1ue13e">GitHub ↗</a>
+                <a class="soft-btn" href="https://orcid.org/0009-0006-7574-4292" rel="me">ORCID ↗</a>
+                <a class="soft-btn" href="../assets/Junyu_Li_CV.pdf" download="Junyu_Li_CV.pdf"><span data-i18n="downloadCV">Download CV</span> ↓</a>
+              </div>
+              <p class="contact-status" id="contact-status" role="status" aria-live="polite"></p>
+            </div>
+          </section>
+
+          <section class="doc-section" id="site" aria-labelledby="site-title">
+            <h2 class="doc-heading" id="site-title"><span data-i18n="siteInfoTitle">About This Blog</span><a class="anchor" href="#site" aria-label="Link to About This Blog">#</a></h2>
+            <p class="body-copy" data-i18n="siteInfoBody">This site uses plain HTML, CSS, and vanilla JavaScript with client-side Markdown rendering so posts can be written as simple `.md` files and published directly on GitHub Pages without a build pipeline.</p>
+          </section>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p class="footer-copy">© 2026 Junyu Li <span aria-hidden="true">·</span> <span data-i18n="footerLine">Learning, reasoning &amp; decisions.</span></p>
+        <div class="footer-links">
+          <a href="https://github.com/b1ue13e" aria-label="GitHub">GitHub</a>
+          <a href="https://orcid.org/0009-0006-7574-4292" rel="me" aria-label="ORCID">ORCID</a>
+          <a href="mailto:ljylikezmn999@gmail.com" aria-label="Email">Email</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <button type="button" class="to-top-btn" id="to-top-btn" aria-label="Back to top" data-show="false">
+    <span class="to-top-percent" id="to-top-percent">0%</span>
+    <svg class="to-top-arrow ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6" />
+    </svg>
+  </button>
+</body>
+</html>

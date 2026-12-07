@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+  <meta name="description" content="Academic profile of Junyu Li — papers, research interests, collaborations, and open-source projects." />
+  <meta name="author" content="Junyu Li" />
+  <meta name="theme-color" content="#FCFCFD" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('junyu-site-theme') || 'system';
+        var resolved = stored === 'system'
+          ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+          : stored;
+        document.documentElement.classList.toggle('dark', resolved === 'dark');
+        document.documentElement.dataset.theme = stored;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', resolved === 'dark' ? '#0B0B10' : '#FCFCFD');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../academic.css" />
+  <script src="../content.js" defer></script>
+  <script src="../academic-content.js" defer></script>
+  <script src="../site.js" defer></script>
+  <title>Academic | Junyu's Blog</title>
+</head>
+<body data-root="..">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <div class="page-shell">
+    <header class="site-header" id="top">
+      <a class="brand" href="../" aria-label="Junyu's Blog home">
+        <span class="brand-name" data-i18n="brandName">Junyu's Blog<span class="brand-dot" aria-hidden="true">.</span></span>
+      </a>
+
+      <div class="header-right">
+        <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+          <a href="../blog/" data-i18n="navBlog">Blog</a>
+          <a class="is-current" href="./" data-i18n="navAcademic">Academic</a>
+          <a href="../about/" data-i18n="navAbout">About</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="icon-chip-btn icon-only-btn" href="../blog/#search" aria-label="Search blog" title="Search blog">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+          </a>
+
+          <button class="icon-chip-btn" id="language-toggle" type="button" aria-label="Switch to Chinese">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" />
+              <path d="M2.5 12h19M12 2.5a14 14 0 0 1 0 19M12 2.5a14 14 0 0 0 0 19" />
+            </svg>
+            <span class="lang-label">中文</span>
+          </button>
+
+          <button class="icon-chip-btn icon-only-btn" id="theme-toggle" type="button" aria-label="Theme: System" title="Theme: System">
+            <svg class="ui-icon theme-icon theme-icon-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="12" rx="2" />
+              <path d="M8 20h8M12 16v4" />
+            </svg>
+            <svg class="ui-icon theme-icon theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg class="ui-icon theme-icon theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+            </svg>
+          </button>
+
+          <button class="nav-toggle icon-chip-btn" aria-expanded="false" aria-controls="primary-nav" type="button" data-i18n="menu">Menu</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="doc-layout">
+        <aside class="toc-sidebar animate-enter" id="sidebar" aria-label="Table of contents">
+          <div class="toc-card">
+            <h2 class="toc-heading" data-i18n="tocTitle">TABLE OF CONTENTS</h2>
+            <ul class="toc-list" id="toc-nav">
+              <li><a class="toc-link is-active" href="#about" data-toc="about" data-i18n="aboutTitle">About Me</a></li>
+              <li><a class="toc-link" href="#focus" data-toc="focus" data-i18n="focusTitle">Research Interests</a></li>
+              <li><a class="toc-link" href="#papers" data-toc="papers" data-i18n="navPapers">Papers</a></li>
+              <li><a class="toc-link" href="#experience" data-toc="experience" data-i18n="navExperience">Experience</a></li>
+              <li><a class="toc-link" href="#research" data-toc="research" data-i18n="navResearch">Selected Research</a></li>
+              <li><a class="toc-link" href="#code" data-toc="code" data-i18n="navCode">Open-source Projects</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="doc-content animate-enter" id="content">
+          <div id="content-header" class="page-head">
+            <h1 class="page-title" data-i18n="academicPageTitle">Academic</h1>
+            <p class="page-subtitle" data-i18n="academicSubtitle">Research interests, manuscripts, collaborations, and open-source work.</p>
+          </div>
+
+          <section class="doc-section" id="about" aria-labelledby="about-title">
+            <h2 class="doc-heading" id="about-title"><span data-i18n="aboutTitle">About Me</span><a class="anchor" href="#about" aria-label="Link to About Me">#</a></h2>
+            <p class="lead-copy" data-i18n="heroNote">I'm a statistics undergraduate at Anhui University of Finance and Economics. I study how intelligent systems learn from feedback, allocate computation, and make decisions under uncertainty.</p>
+            <p class="body-copy" data-i18n="aboutPhilosophy">My research sits between statistical learning and operations research: I am interested in the decisions around a model as much as the predictions it produces—what to learn, when to reason, and which feedback to trust.</p>
+            <div class="cta-row">
+              <a class="soft-btn" href="../assets/Junyu_Li_CV.pdf" download="Junyu_Li_CV.pdf">
+                <svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></svg>
+                <span data-i18n="downloadCV">Download CV</span>
+              </a>
+              <a class="soft-btn" href="https://orcid.org/0009-0006-7574-4292" rel="me">ORCID ↗</a>
+              <a class="soft-btn" href="https://github.com/b1ue13e">GitHub ↗</a>
+            </div>
+          </section>
+
+          <section class="doc-section" id="focus" aria-labelledby="focus-title">
+            <h2 class="doc-heading" id="focus-title"><span data-i18n="focusTitle">Research Interests</span><a class="anchor" href="#focus" aria-label="Link to Research Interests">#</a></h2>
+            <p class="section-intro" data-i18n="focusIntro">My research sits between statistical learning and operations research. I'm interested in the decisions around a model as much as the predictions it produces: what to learn, when to reason, and which feedback to trust.</p>
+
+            <div class="interest-grid">
+              <article class="axi-card interest-card">
+                <div class="interest-badge" aria-hidden="true">
+                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5" /><circle cx="18" cy="6" r="2.5" /><circle cx="12" cy="18" r="2.5" /><path d="M8.2 7.2 11 15.8M15.8 7.2 13 15.8M8.5 6h7" /></svg>
+                </div>
+                <div class="interest-body">
+                  <h3 data-i18n="focusDecisionTitle">Decision learning &amp; optimization</h3>
+                  <p data-i18n="focusDecisionText">Sequential feedback, preference learning, strategic decision support, and learning-guided search for constrained problems.</p>
+                </div>
+              </article>
+
+              <article class="axi-card interest-card">
+                <div class="interest-badge" aria-hidden="true">
+                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a7 7 0 0 0-4 12.74V18a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.26A7 7 0 0 0 12 3z" /><path d="M9.5 22h5" /></svg>
+                </div>
+                <div class="interest-body">
+                  <h3 data-i18n="focusReasoningTitle">Reasoning &amp; agents</h3>
+                  <p data-i18n="focusReasoningText">The value of additional computation, reliable feedback, and the design of agents that improve through experimentation.</p>
+                </div>
+              </article>
+
+              <article class="axi-card interest-card">
+                <div class="interest-badge" aria-hidden="true">
+                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6.5v5.5c0 5 3.4 8.5 8 9.8 4.6-1.3 8-4.8 8-9.8V6.5L12 3z" /><path d="m9.2 12.2 2 2 3.8-4.2" /></svg>
+                </div>
+                <div class="interest-body">
+                  <h3 data-i18n="focusReliableTitle">Reliable machine learning</h3>
+                  <p data-i18n="focusReliableText">Representation dynamics, imperfect structural priors, and robust learning in changing temporal environments.</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="doc-section" id="papers" aria-labelledby="papers-title">
+            <h2 class="doc-heading" id="papers-title"><span data-i18n="papersTitle">Papers &amp; manuscripts</span><a class="anchor" href="#papers" aria-label="Link to Papers and manuscripts">#</a></h2>
+            <p class="section-intro" data-i18n="papersIntro">Submitted and working manuscripts across decision science, machine learning, and optimization.</p>
+
+            <h3 class="paper-group-heading" data-i18n="submittedHeading">Submitted manuscript</h3>
+            <ul class="paper-list">
+              <li class="paper-entry axi-card">
+                <article class="paper-body">
+                  <div class="paper-header">
+                    <span class="paper-number">01</span>
+                    <h3 class="paper-title">Are Inconsistent Decisions Better? Revisiting Analytic Hierarchy Process Consistency through Interactive Advice and Behavioural Validation</h3>
+                  </div>
+                  <div class="badge-row">
+                    <span class="status-pill pill-sky" data-i18n="badgeJournal">Journal</span>
+                    <span class="status-pill pill-blue" data-i18n="paper_ahp_status">Submitted manuscript</span>
+                  </div>
+                  <p class="paper-authors"><strong>Junyu Li</strong>, Alessio Ishizaka</p>
+                  <p class="paper-venue" data-i18n="paper_ahp_venue">Journal of the Operational Research Society · submitted November 2026</p>
+                  <p class="paper-summary" data-i18n="paper_ahp_summary">Interactive decision advice and behavioural validation of consistency correction in the Analytic Hierarchy Process.</p>
+                </article>
+              </li>
+            </ul>
+
+            <h3 class="paper-group-heading" data-i18n="workingHeading">Working papers &amp; manuscripts</h3>
+            <ul class="paper-list">
+              <li class="paper-entry axi-card">
+                <article class="paper-body">
+                  <div class="paper-header">
+                    <span class="paper-number">02</span>
+                    <h3 class="paper-title">A weight-repair algorithm for FlowSort: incorporating feedback while retaining existing assignments</h3>
+                  </div>
+                  <div class="badge-row">
+                    <span class="status-pill pill-indigo" data-i18n="paper_flowsort_status">Manuscript under coauthor review</span>
+                  </div>
+                  <p class="paper-authors"><strong>Junyu Li</strong>, Alessio Ishizaka</p>
+                  <p class="paper-venue" data-i18n="paper_flowsort_venue">Research manuscript · 2026</p>
+                  <p class="paper-summary" data-i18n="paper_flowsort_summary">Updating common criterion weights after new feedback while retaining existing classifications.</p>
+                </article>
+              </li>
+
+              <li class="paper-entry axi-card">
+                <article class="paper-body">
+                  <div class="paper-header">
+                    <span class="paper-number">03</span>
+                    <h3 class="paper-title">When Familiarity Loses Its Edge in Linear Probing</h3>
+                  </div>
+                  <div class="badge-row">
+                    <span class="status-pill pill-slate" data-i18n="paper_familiarity_status">Working manuscript</span>
+                  </div>
+                  <p class="paper-authors"><strong>Junyu Li</strong>, Zhongtian Sun</p>
+                  <p class="paper-venue" data-i18n="paper_familiarity_venue">Representation learning · 2026</p>
+                  <p class="paper-summary" data-i18n="paper_familiarity_summary">How training exposure and regularized probe fitting change the value of familiar examples during neural network training.</p>
+                </article>
+              </li>
+
+              <li class="paper-entry axi-card">
+                <article class="paper-body">
+                  <div class="paper-header">
+                    <span class="paper-number">04</span>
+                    <h3 class="paper-title">Cost Forecasting for Budgeted Selective Reasoning</h3>
+                  </div>
+                  <div class="badge-row">
+                    <span class="status-pill pill-slate" data-i18n="paper_cost_status">Working manuscript</span>
+                  </div>
+                  <p class="paper-venue" data-i18n="paper_cost_venue">Reasoning &amp; computation allocation · 2026</p>
+                  <p class="paper-summary" data-i18n="paper_cost_summary">Forecasting inference-time costs to support selective reasoning under a fixed computation budget.</p>
+                </article>
+              </li>
+
+              <li class="paper-entry axi-card">
+                <article class="paper-body">
+                  <div class="paper-header">
+                    <span class="paper-number">05</span>
+                    <h3 class="paper-title">Fix One, Break Many: Predicting the Spillover of Natural-Language Feedback in Adaptive Agents</h3>
+                  </div>
+                  <div class="badge-row">
+                    <span class="status-pill pill-slate" data-i18n="paper_spillover_status">Working manuscript</span>
+                  </div>
+                  <p class="paper-venue" data-i18n="paper_spillover_venue">Adaptive agents &amp; feedback · 2026</p>
+                  <p class="paper-summary" data-i18n="paper_spillover_summary">How a natural-language correction can fix one decision while changing other decisions made by an adaptive agent.</p>
+                </article>
+              </li>
+
+              <li class="paper-entry axi-card">
+                <article class="paper-body">
+                  <div class="paper-header">
+                    <span class="paper-number">06</span>
+                    <h3 class="paper-title">Truthful Feedback Selection Accelerates Decision Regressions in Bounded Soft Repair</h3>
+                  </div>
+                  <div class="badge-row">
+                    <span class="status-pill pill-slate" data-i18n="paper_truthful_status">Working manuscript</span>
+                  </div>
+                  <p class="paper-venue" data-i18n="paper_truthful_venue">Sequential feedback &amp; decision repair · 2026</p>
+                  <p class="paper-summary" data-i18n="paper_truthful_summary">Sequential selection of truthful feedback and the resulting regressions in a bounded decision-repair process.</p>
+                </article>
+              </li>
+
+              <li class="paper-entry axi-card">
+                <article class="paper-body">
+                  <div class="paper-header">
+                    <span class="paper-number">07</span>
+                    <h3 class="paper-title">When do historical power curves improve wind power commitments?</h3>
+                  </div>
+                  <div class="badge-row">
+                    <span class="status-pill pill-slate" data-i18n="paper_curves_status">Working manuscript</span>
+                  </div>
+                  <p class="paper-authors"><strong>Junyu Li</strong>, Juntao Du</p>
+                  <p class="paper-venue" data-i18n="paper_curves_venue">Energy forecasting &amp; decisions · 2026</p>
+                  <p class="paper-summary" data-i18n="paper_curves_summary">Evaluating historical wind-power relationships through their contribution to operational power commitments.</p>
+                  <div class="paper-links">
+                    <a class="action-chip" href="https://github.com/b1ue13e/pcwpf-attribution">
+                      <svg class="ui-icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" /></svg>
+                      <span data-i18n="paper_curves_link0">Research code</span>
+                    </a>
+                  </div>
+                </article>
+              </li>
+
+              <li class="paper-entry axi-card">
+                <article class="paper-body">
+                  <div class="paper-header">
+                    <span class="paper-number">08</span>
+                    <h3 class="paper-title">Current Power as Incremental Telemetry for Wind Power Reserve Decisions</h3>
+                  </div>
+                  <div class="badge-row">
+                    <span class="status-pill pill-slate" data-i18n="paper_telemetry_status">Working manuscript</span>
+                  </div>
+                  <p class="paper-authors"><strong>Junyu Li</strong>, Juntao Du</p>
+                  <p class="paper-venue" data-i18n="paper_telemetry_venue">Energy systems &amp; decision support · 2026</p>
+                  <p class="paper-summary" data-i18n="paper_telemetry_summary">Examining when current-power telemetry adds information for wind-power reserve decisions.</p>
+                  <div class="paper-links">
+                    <a class="action-chip" href="https://github.com/b1ue13e/windfarm-latent-boundary-risk">
+                      <svg class="ui-icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" /></svg>
+                      <span data-i18n="paper_telemetry_link0">Research code</span>
+                    </a>
+                  </div>
+                </article>
+              </li>
+            </ul>
+          </section>
+
+          <section class="doc-section" id="experience" aria-labelledby="experience-title">
+            <h2 class="doc-heading" id="experience-title"><span data-i18n="experienceTitle">Research &amp; internships</span><a class="anchor" href="#experience" aria-label="Link to Experience">#</a></h2>
+            <p class="section-intro" data-i18n="experienceIntro">Research collaborations and internship experience.</p>
+
+            <div class="experience-list">
+              <article class="experience-entry axi-card" id="experience-smu">
+                <div class="exp-top">
+                  <div>
+                    <h3>Singapore Management University</h3>
+                    <p class="experience-role" data-i18n="exp_smu_role">Research Assistant</p>
+                  </div>
+                  <p class="experience-date" data-i18n="exp_smu_date">Oct 2026–present</p>
+                </div>
+                <p class="experience-people"><a href="https://computing.smu.edu.sg/faculty/profile/7411/cao-zhiguang">Zhiguang Cao</a></p>
+                <p class="experience-description" data-i18n="exp_smu_text">Working with Zhiguang Cao on automated research.</p>
+              </article>
+
+              <article class="experience-entry axi-card">
+                <div class="exp-top">
+                  <div>
+                    <h3>NEOMA Business School</h3>
+                    <p class="experience-role" data-i18n="exp_neoma_role">Remote research collaboration</p>
+                  </div>
+                  <p class="experience-date" data-i18n="exp_neoma_date">Aug 2026–present</p>
+                </div>
+                <p class="experience-people"><a href="https://neoma-bs.fr/professeurs/ishizaka-alessio">Alessio Ishizaka</a></p>
+                <p class="experience-description" data-i18n="exp_neoma_text">Collaborative work on interactive AHP consistency, sequential FlowSort feedback, and strategic bilevel multi-criteria decision support. Contributing to study implementation, analysis, and manuscript development.</p>
+              </article>
+
+              <article class="experience-entry axi-card">
+                <div class="exp-top">
+                  <div>
+                    <h3>Data Analytics Lab · CEFET/RJ</h3>
+                    <p class="experience-role" data-i18n="exp_cefet_role">Research collaboration</p>
+                  </div>
+                  <p class="experience-date" data-i18n="exp_cefet_date">Sep 2026–present</p>
+                </div>
+                <p class="experience-people"><a href="https://eic.cefet-rj.br/~eogasawara/">Eduardo Ogasawara</a></p>
+                <p class="experience-description" data-i18n="exp_cefet_text">Developing an independent research direction on misspecified forecasting priors, adaptation debt, and the target evidence needed for recovery, with academic guidance from Eduardo Ogasawara and discussion with the TFFormer team.</p>
+              </article>
+
+              <article class="experience-entry axi-card">
+                <div class="exp-top">
+                  <div>
+                    <h3>ICMC · University of São Paulo</h3>
+                    <p class="experience-role" data-i18n="exp_usp_role">Remote research collaboration</p>
+                  </div>
+                  <p class="experience-date" data-i18n="exp_usp_date">Aug 2026–present</p>
+                </div>
+                <p class="experience-people">L. F. Steve Ataucuri Cruz · <a href="https://sites.icmc.usp.br/alneu/">Alneu de Andrade Lopes</a></p>
+                <p class="experience-description" data-i18n="exp_usp_text">Working with Steve Ataucuri Cruz following an introduction by Alneu de Andrade Lopes. The project studies when corrupted SCADA measurements can be distinguished from real turbine operating changes, with reproducible regression, residual, and cross-site validation studies.</p>
+              </article>
+
+              <article class="experience-entry axi-card" id="experience-huaan">
+                <div class="exp-top">
+                  <div>
+                    <h3 data-i18n="exp_huaan_institution">Huaan Futures · Research Institute</h3>
+                    <p class="experience-role" data-i18n="exp_huaan_role">Quantitative Research Intern</p>
+                  </div>
+                  <p class="experience-date" data-i18n="exp_huaan_date">Aug 2026</p>
+                </div>
+              </article>
+
+              <article class="experience-entry axi-card" id="experience-galvani">
+                <div class="exp-top">
+                  <div>
+                    <h3>Galvani Capital</h3>
+                    <p class="experience-role" data-i18n="exp_galvani_role">Industry Research Intern</p>
+                  </div>
+                  <p class="experience-date" data-i18n="exp_galvani_date">2024–2025</p>
+                </div>
+                <p class="experience-description" data-i18n="exp_galvani_text">Conducted mixture-of-experts (MoE) pruning experiments, built PyTorch training and evaluation workflows, and studied out-of-distribution generalization.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="doc-section" id="research" aria-labelledby="research-title">
+            <div class="section-header-split">
+              <h2 class="doc-heading" id="research-title"><span data-i18n="researchTitle">Selected research</span><a class="anchor" href="#research" aria-label="Link to Selected research">#</a></h2>
+              <div class="filters" role="group" aria-label="Filter research projects">
+                <button type="button" class="filter-button is-active" data-filter="all" aria-pressed="true" data-i18n="filterAll">All work</button>
+                <button type="button" class="filter-button" data-filter="decision" aria-pressed="false" data-i18n="filterDecision">Decisions</button>
+                <button type="button" class="filter-button" data-filter="reasoning" aria-pressed="false" data-i18n="filterReasoning">Reasoning</button>
+                <button type="button" class="filter-button" data-filter="reliable" aria-pressed="false" data-i18n="filterReliable">Reliable ML</button>
+              </div>
+            </div>
+            <p class="section-intro" data-i18n="researchIntro">A selection of ongoing and recent projects. Expand a project to explore the question behind it.</p>
+            <p class="filter-status visually-hidden" id="filter-status" role="status" aria-live="polite"></p>
+
+            <div class="research-list">
+              <details class="research-item axi-card" data-theme="reasoning">
+                <summary>
+                  <span class="project-number">01</span>
+                  <div class="project-main">
+                    <h3 data-i18n="r1Title">The value of reasoning</h3>
+                    <p data-i18n="r1Text">Allocating inference-time computation according to its decision value.</p>
+                  </div>
+                  <span class="status-pill pill-slate project-meta" data-i18n="filterReasoning">Reasoning</span>
+                  <span class="expand-symbol" aria-hidden="true">+</span>
+                </summary>
+                <div class="project-detail">
+                  <p data-i18n="r1Detail">When does another reasoning step help enough to justify its cost? I study the distinction between uncertainty and the value of additional computation, with attention to stopping and allocation decisions.</p>
+                </div>
+              </details>
+
+              <details class="research-item axi-card" data-theme="reasoning">
+                <summary>
+                  <span class="project-number">02</span>
+                  <div class="project-main">
+                    <h3 data-i18n="r2Title">Learning from unreliable feedback</h3>
+                    <p data-i18n="r2Text">Understanding how semantic feedback changes a learning or reasoning trajectory.</p>
+                  </div>
+                  <span class="status-pill pill-slate project-meta" data-i18n="filterReasoning">Reasoning</span>
+                  <span class="expand-symbol" aria-hidden="true">+</span>
+                </summary>
+                <div class="project-detail">
+                  <p data-i18n="r2Detail">Feedback can guide an agent while also steering it away from its original objective. My current projects examine sequential semantic feedback, feedback poisoning, and optimization from textual advice.</p>
+                </div>
+              </details>
+
+              <details class="research-item axi-card" data-theme="decision">
+                <summary>
+                  <span class="project-number">03</span>
+                  <div class="project-main">
+                    <h3 data-i18n="r3Title">Learning-guided optimization</h3>
+                    <p data-i18n="r3Text">Neural search and automated experimentation for mixed-integer optimization.</p>
+                  </div>
+                  <span class="status-pill pill-slate project-meta" data-i18n="filterDecision">Decisions</span>
+                  <span class="expand-symbol" aria-hidden="true">+</span>
+                </summary>
+                <div class="project-detail">
+                  <p data-i18n="r3Detail">I explore how learned guidance can improve search in constrained optimization, including neural large neighborhood search for sequential MINLP and value-guided research search for MIP.</p>
+                </div>
+              </details>
+
+              <details class="research-item axi-card" data-theme="decision">
+                <summary>
+                  <span class="project-number">04</span>
+                  <div class="project-main">
+                    <h3 data-i18n="r4Title">Preference learning &amp; decision support</h3>
+                    <p data-i18n="r4Text">Interactive advice, AHP consistency, and sequential multi-criteria sorting.</p>
+                  </div>
+                  <span class="status-pill pill-slate project-meta" data-i18n="filterDecision">Decisions</span>
+                  <span class="expand-symbol" aria-hidden="true">+</span>
+                </summary>
+                <div class="project-detail">
+                  <p data-i18n="r4Detail">How should a decision-support method respond when judgments evolve or conflict? My work on AHP and FlowSort studies the relationship between preference information, consistency, and useful decisions.</p>
+                </div>
+              </details>
+
+              <details class="research-item axi-card" data-theme="decision">
+                <summary>
+                  <span class="project-number">05</span>
+                  <div class="project-main">
+                    <h3 data-i18n="r5Title">Strategic multi-criteria decisions</h3>
+                    <p data-i18n="r5Text">Bilevel decision support when participants respond strategically.</p>
+                  </div>
+                  <span class="status-pill pill-slate project-meta" data-i18n="filterDecision">Decisions</span>
+                  <span class="expand-symbol" aria-hidden="true">+</span>
+                </summary>
+                <div class="project-detail">
+                  <p data-i18n="r5Detail">I study how an institution can allocate limited support when participants have private information and incentives to shape their reports. The emphasis is on the interaction between preferences, incentives, and actual decisions.</p>
+                </div>
+              </details>
+
+              <details class="research-item axi-card" data-theme="reliable">
+                <summary>
+                  <span class="project-number">06</span>
+                  <div class="project-main">
+                    <h3 data-i18n="r6Title">Structural priors under uncertainty</h3>
+                    <p data-i18n="r6Text">Reliable temporal learning when assumed structure is incomplete or wrong.</p>
+                  </div>
+                  <span class="status-pill pill-slate project-meta" data-i18n="filterReliable">Reliable ML</span>
+                  <span class="expand-symbol" aria-hidden="true">+</span>
+                </summary>
+                <div class="project-detail">
+                  <p data-i18n="r6Detail">Domain knowledge can guide a model, but its assumptions can also be misspecified. I investigate prior reliability, recovery after structural shifts, and the distinction between sensor changes and genuine operating changes.</p>
+                </div>
+              </details>
+
+              <details class="research-item axi-card" data-theme="reliable">
+                <summary>
+                  <span class="project-number">07</span>
+                  <div class="project-main">
+                    <h3 data-i18n="r7Title">Representation &amp; generalization</h3>
+                    <p data-i18n="r7Text">Spectral geometry, representation dynamics, and late generalization.</p>
+                  </div>
+                  <span class="status-pill pill-slate project-meta" data-i18n="filterReliable">Reliable ML</span>
+                  <span class="expand-symbol" aria-hidden="true">+</span>
+                </summary>
+                <div class="project-detail">
+                  <p data-i18n="r7Detail">My work on grokking and spectral diagnostics examines how learned representations change during training, and how those changes relate to generalization and reliability.</p>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <section class="doc-section" id="code" aria-labelledby="code-title">
+            <h2 class="doc-heading" id="code-title"><span data-i18n="codeTitle">Open-source Projects</span><a class="anchor" href="#code" aria-label="Link to Open-source Projects">#</a></h2>
+
+            <div class="code-grid">
+              <article class="axi-card code-card code-card-featured">
+                <div class="code-card-top">
+                  <div class="code-card-head">
+                    <h3>Kronos Hub</h3>
+                    <span class="status-pill pill-green" data-i18n="badgeActive">Active</span>
+                  </div>
+                  <p class="code-language">Python / FastAPI</p>
+                </div>
+                <div class="code-featured-body">
+                  <svg class="code-icon" viewBox="0 0 180 76" fill="none" aria-hidden="true">
+                    <path d="M12 38H168M50 14L90 62L130 14" stroke="currentColor" stroke-width="2" opacity=".45" />
+                    <circle cx="12" cy="38" r="6" fill="currentColor" />
+                    <circle cx="90" cy="62" r="6" fill="currentColor" />
+                    <circle cx="168" cy="38" r="6" fill="currentColor" />
+                    <circle cx="50" cy="14" r="6" fill="currentColor" />
+                    <circle cx="130" cy="14" r="6" fill="currentColor" />
+                  </svg>
+                  <p class="code-desc" data-i18n="kronosText">An integration layer connecting forecasting, multi-agent research, and execution or backtesting through a single API.</p>
+                </div>
+                <div class="code-actions">
+                  <a class="action-chip" href="https://github.com/b1ue13e/kronos-hub">
+                    <svg class="ui-icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" /></svg>
+                    <span data-i18n="sourceCode">Source code</span>
+                  </a>
+                  <a class="action-chip" href="https://b1ue13e.github.io/kronos-hub/">
+                    <svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>
+                    <span data-i18n="documentation">Documentation</span>
+                  </a>
+                </div>
+              </article>
+
+              <article class="axi-card code-card">
+                <div class="code-card-top">
+                  <div class="code-card-head">
+                    <h3><a href="https://github.com/b1ue13e/Ultra-LSNT">Ultra-LSNT</a></h3>
+                    <span class="status-pill pill-slate">Python</span>
+                  </div>
+                </div>
+                <p class="code-desc" data-i18n="ultraText">Wind-power forecasting under corrupted SCADA, with model code, datasets, and reproducibility assets.</p>
+                <div class="code-actions">
+                  <a class="action-chip" href="https://github.com/b1ue13e/Ultra-LSNT">
+                    <span data-i18n="sourceCode">Source code</span> ↗
+                  </a>
+                </div>
+              </article>
+
+              <article class="axi-card code-card">
+                <div class="code-card-top">
+                  <div class="code-card-head">
+                    <h3><a href="https://github.com/b1ue13e/fengshui-lens">SpaceRisk</a></h3>
+                    <span class="status-pill pill-slate">TypeScript</span>
+                  </div>
+                </div>
+                <p class="code-desc" data-i18n="spaceText">Explainable spatial risk assessment that helps turn housing information into rental decisions.</p>
+                <div class="code-actions">
+                  <a class="action-chip" href="https://github.com/b1ue13e/fengshui-lens">
+                    <span data-i18n="sourceCode">Source code</span> ↗
+                  </a>
+                </div>
+              </article>
+
+              <article class="axi-card code-card code-card-wide">
+                <div class="code-card-top">
+                  <div class="code-card-head">
+                    <h3><a href="https://github.com/b1ue13e/LoveACE">LoveACE</a></h3>
+                    <span class="status-pill pill-slate" data-i18n="fork">Fork</span>
+                  </div>
+                </div>
+                <p class="code-desc" data-i18n="loveText">My fork of a campus-life toolbox for AUFE, with Android, iOS, and desktop clients.</p>
+                <div class="code-actions">
+                  <a class="action-chip" href="https://github.com/b1ue13e/LoveACE">
+                    <span data-i18n="sourceCode">Source code</span> ↗
+                  </a>
+                  <a class="action-chip" href="https://github.com/b1ue13e?tab=repositories">
+                    <span data-i18n="allRepositories">All repositories</span> ↗
+                  </a>
+                </div>
+              </article>
+            </div>
+          </section>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p class="footer-copy">© 2026 Junyu Li <span aria-hidden="true">·</span> <span data-i18n="footerLine">Learning, reasoning &amp; decisions.</span></p>
+        <div class="footer-links">
+          <a href="https://github.com/b1ue13e" aria-label="GitHub">GitHub</a>
+          <a href="https://orcid.org/0009-0006-7574-4292" rel="me" aria-label="ORCID">ORCID</a>
+          <a href="mailto:ljylikezmn999@gmail.com" aria-label="Email">Email</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <button type="button" class="to-top-btn" id="to-top-btn" aria-label="Back to top" data-show="false">
+    <span class="to-top-percent" id="to-top-percent">0%</span>
+    <svg class="to-top-arrow ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6" />
+    </svg>
+  </button>
+</body>
+</html>

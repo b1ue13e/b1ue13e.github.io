@@ -1,4 +1,8 @@
 Object.assign(window.siteContent.zh, {
+  "navPapers": "论文",
+  "navExperience": "经历",
+  "navResearch": "研究项目",
+  "navCode": "开源项目",
   "papersTitle": "论文与研究稿件",
   "papersIntro": "围绕决策科学、机器学习与优化开展的投稿及研究稿件。",
   "submittedHeading": "已投稿论文",
@@ -21,9 +25,6 @@ Object.assign(window.siteContent.zh, {
   "exp_usp_date": "2026年8月至今",
   "exp_usp_role": "远程科研合作",
   "exp_usp_text": "经 Alneu de Andrade Lopes 引荐，与 Steve Ataucuri Cruz 合作研究如何区分 SCADA 测量损坏与风机真实工况变化，开展可复现的回归、残差分析及跨站点验证。",
-  "exp_nyu_date": "2026年9月至今",
-  "exp_nyu_role": "项目研究与复现",
-  "exp_nyu_text": "经 Zhengyuan Zhou 引荐，与其博士生 Sharon Wang 对接 GPU 加速库存优化的论文复现任务，本地研究围绕动态规划与易腐品库存决策展开。",
   "exp_galvani_date": "2024–2025",
   "exp_galvani_role": "行研实习生",
   "exp_galvani_text": "开展混合专家模型（MoE）剪枝实验，搭建 PyTorch 训练与评估流程，并研究分布外泛化。",

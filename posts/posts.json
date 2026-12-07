@@ -1,0 +1,34 @@
+[
+  {
+    "slug": "how-to-write-posts",
+    "title": "Publishing Markdown Posts on GitHub Pages Without a Build Step",
+    "title_zh": "零构建静态博客：如何新增 Markdown 文章并自动发布",
+    "date": "2026-12-07",
+    "category": "tech",
+    "tags": [
+      "markdown",
+      "github-pages",
+      "workflow"
+    ],
+    "summary": "A short guide to writing new Markdown articles in posts/, updating the manifest with sync_posts.py, and deploying via git push.",
+    "summary_zh": "记录本博客的极简发文流程：在 posts/ 新建 Markdown 文件、运行索引脚本并直接推送到 GitHub Pages。",
+    "readingMinutes": 2,
+    "file": "posts/how-to-write-posts.md"
+  },
+  {
+    "slug": "hello-blog",
+    "title": "Starting This Personal Blog",
+    "title_zh": "开篇：记录学习、推理与决策的日常",
+    "date": "2026-12-07",
+    "category": "notes",
+    "tags": [
+      "blog",
+      "research",
+      "writing"
+    ],
+    "summary": "Why I turned my academic homepage into a personal blog for research notes, engineering experiments, and open thinking.",
+    "summary_zh": "为什么把个人主页改造成博客：用更长期的方式记录科研笔记、工程实验与思考片段。",
+    "readingMinutes": 2,
+    "file": "posts/hello-blog.md"
+  }
+]

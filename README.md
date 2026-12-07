@@ -1,34 +1,25 @@
-# Junyu Li — Personal research website
+# Junyu's Blog — Personal Blog & Academic Website
 
 [中文](README.zh-CN.md) · [Live website](https://b1ue13e.github.io/)
 
-A bilingual academic website presenting my research interests, papers and working manuscripts, research collaborations, open-source projects, and contact information. It includes an original portrait, ORCID link, and downloadable CV.
+A zero-build bilingual personal blog and academic website built with plain HTML, CSS, and vanilla JavaScript. Posts are written as standard Markdown files in `posts/`, indexed via `scripts/sync_posts.py`, and published directly from the `main` branch on GitHub Pages.
 
-## Preview locally
+## Site Structure
 
-The site uses plain HTML, CSS, and JavaScript, with no package installation or build step. From this directory, run:
-
-```sh
-python -m http.server 8080
-```
-
-Open <http://localhost:8080/>. Serving over HTTP lets you check the language preference and clipboard interaction in a normal browser context.
-
-## Content and structure
-
-| File | Purpose |
+| Path | Purpose |
 | --- | --- |
-| [`index.html`](index.html) | English content, page sections, paper and experience entries, portrait and public links |
-| [`content.js`](content.js) | Chinese copy and shared interface messages |
-| [`academic-content.js`](academic-content.js) | Chinese paper, experience and CV labels |
-| [`site.js`](site.js) | Language persistence, research filters, mobile navigation and email copying |
-| [`styles.css`](styles.css), [`academic.css`](academic.css) | Base visual system and academic-page layout |
-| [`assets/`](assets/) | Portrait, CV, favicon and social-preview artwork |
+| [`index.html`](index.html) | Home page with profile, recent posts, education/experience summary, and site statistics |
+| [`blog/index.html`](blog/index.html) | Blog index with live search, category/tag filtering, and yearly archives |
+| [`blog/post.html`](blog/post.html) | Client-side Markdown article reader with auto-generated sticky table of contents |
+| [`academic/index.html`](academic/index.html) | Academic profile: research interests, papers, collaborations, selected research, and open-source projects |
+| [`about/index.html`](about/index.html) | Personal bio, stack/tools, and contact details |
+| [`posts/`](posts/) | Markdown source files (`*.md`) and generated manifest (`posts/posts.json`) |
+| [`scripts/sync_posts.py`](scripts/sync_posts.py) | Regenerates `posts/posts.json` from Markdown frontmatter |
 
-Visitors can switch languages, filter research themes and expand project descriptions. The language choice is stored in the browser. See the [content maintenance guide](docs/CONTENT.md) before changing bilingual text or academic information.
+## Adding a Blog Post
 
-## Publishing
+1. Create a Markdown file under `posts/` (e.g., `posts/my-note.md`) with YAML frontmatter (`title`, `title_zh`, `date`, `category`, `tags`, `summary`, `summary_zh`).
+2. Run `python scripts/sync_posts.py` to update `posts/posts.json`.
+3. Preview locally with `python -m http.server 8080`, then commit and push to `main`.
 
-GitHub Pages publishes the root of the `main` branch directly. Push static content to that branch and check the Pages deployment result. No separate generated site directory is required.
-
-Paper statuses describe the actual manuscript stage; a working paper is not presented as an accepted publication. The public contact address is [ljylikezmn999@gmail.com](mailto:ljylikezmn999@gmail.com).
+See [docs/CONTENT.md](docs/CONTENT.md) for bilingual editing conventions and academic accuracy guidelines.

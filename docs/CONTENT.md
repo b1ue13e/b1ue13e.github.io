@@ -1,19 +1,24 @@
-# Maintaining website content
+# Maintaining Website & Blog Content
 
-## Bilingual copy
+## Multi-Page Layout & Shared Scripts
 
-English text lives in `index.html`. At startup, `site.js` captures the HTML of every element carrying `data-i18n` into the English dictionary. Chinese keys are initialized by `content.js` and extended by `academic-content.js`; both load before `site.js`.
+- Root (`index.html`) sets `data-root="."` on `<body>`; subpages (`blog/`, `academic/`, `about/`) set `data-root=".."`.
+- `site.js` captures initial English HTML of every `[data-i18n]` element at startup, manages language persistence (`junyu-site-language`), 3-state theme persistence (`junyu-site-theme`: `system` / `light` / `dark`), sticky header glass state, scrollspy TOC, research theme filters, and clipboard email copying.
+- `content.js` and `academic-content.js` define the Chinese dictionary and shared interface strings. Whenever adding a `data-i18n` key in any HTML page, add its matching entry in `content.js` or `academic-content.js`.
 
-For an existing translated element, update the English HTML and its matching Chinese key. For a new one, assign a unique `data-i18n` key and add the Chinese value. Keep element IDs and linked section anchors consistent. Interface-only messages, such as the copied-email confirmation, have entries in both dictionaries in `content.js`.
+## Writing & Publishing Blog Posts
 
-The browser stores `en` or `zh` in `junyu-site-language`. Check both languages after editing; reload once to check persistence. Native `details` elements handle project expansion, while `data-theme` and filter-button values determine research filtering.
+1. Add a `.md` file inside `posts/` with frontmatter fields:
+   - `title`, `title_zh`
+   - `date` (`YYYY-MM-DD`)
+   - `category` (`research`, `tech`, or `notes`)
+   - `tags` (YAML list)
+   - `summary`, `summary_zh`
+2. Run `python scripts/sync_posts.py` from the repository root to regenerate `posts/posts.json`.
+3. Open `/blog/` and `/blog/post.html?slug=<filename-stem>` over HTTP to verify Markdown rendering, headings TOC, code copy buttons, and bilingual labels.
 
-## Papers, experience and contact
+## Academic Content & CV
 
-Maintain paper titles, author lists and statuses from current manuscript and submission records. A journal template, planned submission or anonymous draft does not establish acceptance or a verified author list. Public descriptions should be readable summaries; private correspondence and internal research ledgers belong outside this site.
-
-When replacing the CV, retain `assets/Junyu_Li_CV.pdf` unless every download link is updated. Check the document and download in a browser. Keep ORCID, email and research-code links tied to verified public destinations. Do not add a Scholar profile without confirming ownership.
-
-## Checking a change
-
-Run a local static server using the command in the README. Check language switching, paper/experience anchors, research filters, expanded descriptions, mobile navigation, the photo and CV download. View the page at a desktop and a narrow mobile width. The email-copy button requires browser clipboard permission; its fallback asks visitors to select the displayed address.
+- Maintain paper titles, author lists, and statuses strictly from current manuscript records.
+- Keep `assets/Junyu_Li_CV.pdf` and `.agent_state/verified-experience.json` aligned with `academic/index.html` whenever experience or publication records change.
+- Verify with a local static HTTP server (`python -m http.server 8080`) across desktop and mobile widths before pushing to `main`.
