@@ -11,54 +11,54 @@ summary: A short guide to writing new Markdown articles in posts/, updating the 
 summary_zh: 记录本博客的极简发文流程：在 posts/ 新建 Markdown 文件、运行索引脚本并直接推送到 GitHub Pages。
 ---
 
-## Architecture Overview
+## 整体结构
 
-This site runs directly from static HTML, CSS, and vanilla JavaScript on GitHub Pages—no bundler or Node toolchain is needed to publish a new post. Every article lives as a plain `.md` file inside `posts/`, and a lightweight index (`posts/posts.json`) keeps the home page, category filters, tag cloud, and archives in sync.
+本站直接托管在 GitHub Pages 上，仅使用原生 HTML、CSS 与 JavaScript，不需要配置 Node 或打包工具即可发布新文章。所有博文都以标准 `.md` 文件存放在 `posts/` 目录中，配合一份索引文件 `posts/posts.json`，就能让首页最新文章、博客列表、分类筛选、标签云与归档保持同步。
 
 > [!TIP]
-> Because `posts/posts.json` is generated from the Markdown frontmatter, you never have to edit HTML when adding a new article.
+> `posts/posts.json` 会由脚本自动根据 Markdown 顶部的 frontmatter 生成，平时写新文章完全不需要手动修改任何 HTML 代码。
 
-## Step 1: Create a Markdown File
+## 第一步：新建 Markdown 文章
 
-Add a new `.md` file under `posts/`, for example `posts/my-new-note.md`, with YAML frontmatter at the top:
+在 `posts/` 目录下新建一个 `.md` 文件（例如 `posts/my-new-note.md`），在文件开头写好 YAML frontmatter 元数据：
 
 ```markdown
 ---
-title: Your English Title
-title_zh: 可选的中文标题
+title: Optional English Title
+title_zh: 你的中文文章标题
 date: 2026-12-08
 category: research
 tags:
   - decision-making
   - optimization
-summary: One-sentence English summary shown on post cards.
-summary_zh: 显示在文章卡片上的中文简介。
+summary: Optional English summary.
+summary_zh: 显示在文章卡片上的一句话中文摘要。
 ---
 
-## First Section
+## 第一小节
 
-Write normal Markdown here—code blocks, tables, lists, callouts, and links all work out of the box.
+这里正常写 Markdown 正文即可，标题目录、代码块、表格、提示框和链接都会自动渲染。
 ```
 
-### Supported Categories
+### 支持的分类
 
-- `research` — research logs, paper reading notes, and experimental insights
-- `tech` — engineering notes, code tools, and reproducibility workflows
-- `notes` — general essays, reading reflections, and site updates
+- `research` — 科研笔记、论文精读与实验观察
+- `tech` — 工程实现、工具配置与可复现流程
+- `notes` — 随笔、阅读感想与站点更新记录
 
-## Step 2: Sync the Post Index
+## 第二步：同步文章索引
 
-Run the zero-dependency Python helper from the repository root to update `posts/posts.json` and recalculate reading time automatically:
+在仓库根目录运行零依赖的 Python 索引脚本，即可自动统计阅读时长（兼容中英文混排字数）并刷新 `posts/posts.json`：
 
 ```bash
 python scripts/sync_posts.py
 ```
 
-The script reads every `.md` file in `posts/`, sorts posts newest-first by `date`, counts English words and CJK characters to estimate reading minutes, and writes a clean JSON manifest.
+脚本会扫描 `posts/*.md`，按日期倒序排列，并把生成好的索引写入 `posts/posts.json`。
 
-## Step 3: Preview and Publish
+## 第三步：本地预览与发布
 
-Preview locally with Python's built-in HTTP server, then commit and push to `main`:
+你可以直接双击桌面上的「博客写作台」快捷方式进行可视化写作与一键发布；如果习惯用本地编辑器写完再发，也可以在终端预览后推送：
 
 ```bash
 python -m http.server 8080
@@ -67,4 +67,4 @@ git commit -m "Add new blog post"
 git push origin main
 ```
 
-GitHub Pages automatically publishes the updated static files within a minute.
+推送到 `main` 分支后，GitHub Pages 通常会在一分钟内自动完成更新上线。

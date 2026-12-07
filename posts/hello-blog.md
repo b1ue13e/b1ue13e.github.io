@@ -11,27 +11,27 @@ summary: Why I turned my academic homepage into a personal blog for research not
 summary_zh: 为什么把个人主页改造成博客：用更长期的方式记录科研笔记、工程实验与思考片段。
 ---
 
-## Why Start a Blog?
+## 为什么要写这个博客
 
-For a long time, this site was just a static academic profile: a portrait, a list of papers, and a CV link. That format is concise, but papers only capture the polished final state of a project—rarely the questions, failed hypotheses, or engineering details that actually shaped it.
+之前这个网站只是一个静态的个人学术主页：放一张证件照、几篇论文和一份简历链接。这种形式虽然简洁，但论文里能呈现的往往只有项目打磨完成后的最终形态，很少记录探索过程中走过的弯路、被否决的假设，以及真正起到决定性作用的工程细节。
 
-Moving to a personal blog gives those intermediate thoughts a durable place to live. Going forward, I plan to organize posts into three lightweight tracks:
+把站点改成个人博客，就是为了给这些中间思考留一个可以长期沉淀的地方。后续文章大致会围绕三个方向展开：
 
-- **Research notes**: observations on decision learning, inference-time compute allocation, feedback reliability, and representation dynamics.
-- **Technical engineering**: reproducible workflows, solver experiments, PyTorch diagnostics, and lightweight web or API tools.
-- **Short notes**: reading reflections, workflow setups, and open questions worth revisiting later.
+- **科研笔记（Research）**：记录关于决策学习、推理阶段计算分配、反馈可靠性与表征演化的思考。
+- **技术工程（Technical）**：整理可复现实验流程、求解器调优、PyTorch 诊断工具以及轻量级 Web / API 开发经验。
+- **日常随笔（Notes）**：阅读摘录、工作流搭建记录，以及值得过段时间再回头看的开放问题。
 
 > [!NOTE]
-> The academic profile is still here—now dedicated to its own [Academic](../academic/) page—so publications, research collaborations, and CV remain easy to find.
+> 原来的学术简历、论文与工作稿、科研合作及开源项目都已经完整保留并集中放在 [学术主页](../academic/) 页面中，方便随时查阅。
 
-## What Makes a Note Worth Writing
+## 什么样的内容值得记录
 
-Writing forces vague intuitions to become concrete. If a concept takes three days of debugging or a dozen ablation runs to understand, summarizing the core mechanism in a few clear paragraphs saves future time and often reveals gaps in the original argument.
+把直觉写成文字，往往会逼着自己把模糊的地方想清楚。如果一个问题花了好几天调试、或者做了十几组对照实验才弄明白，把它压缩成几段清晰的笔记，不仅能省下以后翻代码的时间，也常常能顺便发现原先论证里的漏洞。
 
-| Section | Purpose |
+| 页面 | 用途 |
 | --- | --- |
-| [Blog](../blog/) | Long-form notes, technical logs, and tagged archives |
-| [Academic](../academic/) | Manuscripts, collaborations, research themes, and open-source work |
-| [About](../about/) | Background, everyday tools, and contact details |
+| [博客](../blog/) | 长文笔记、技术日志、标签检索与按年归档 |
+| [学术主页](../academic/) | 论文与工作稿、合作经历、研究方向与开源项目 |
+| [关于](../about/) | 个人简介、常用工具栈与联系方式 |
 
-Thanks for visiting. If any note or research direction resonates with you, feel free to reach out via email.
+感谢来访。如果这里的某篇笔记或研究方向恰好让你感兴趣，欢迎随时通过邮件联系交流。
