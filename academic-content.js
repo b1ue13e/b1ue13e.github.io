@@ -17,7 +17,7 @@ Object.assign(window.siteContent.zh, {
   "exp_huaan_institution": "华安期货 · 研究院",
   "exp_huaan_role": "量化研究实习生",
   "exp_neoma_date": "2026年8月至今",
-  "exp_neoma_role": "远程科研合作",
+  "exp_neoma_role": "科研助理（RA）",
   "exp_neoma_text": "围绕交互式 AHP 一致性、序贯 FlowSort 反馈与策略性双层多准则决策开展合作，参与研究实现、分析及论文撰写。",
   "exp_cefet_date": "2026年9月至今",
   "exp_cefet_role": "科研合作",
