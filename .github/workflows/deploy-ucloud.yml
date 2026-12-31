@@ -4,6 +4,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      simulate_failure:
+        description: 'Deploy, force a smoke-test failure, and verify rollback'
+        required: false
+        default: false
+        type: boolean
 
 concurrency:
   group: personal-site-production
@@ -57,7 +63,14 @@ jobs:
       - name: Verify public HTTPS endpoints
         id: smoke
         continue-on-error: true
+        env:
+          SIMULATE_FAILURE: ${{ inputs.simulate_failure || 'false' }}
         run: |
+          if [ "$SIMULATE_FAILURE" = "true" ]; then
+            echo 'Intentional failure for rollback verification'
+            curl --fail --silent --show-error --retry 1 https://ahp-experiment.click/__rollback_test_failure__ -o /dev/null
+            exit 1
+          fi
           curl --fail --silent --show-error --retry 3 --retry-delay 2 https://ahp-experiment.click/ -o /dev/null
           curl --fail --silent --show-error --retry 3 --retry-delay 2 https://ahp-experiment.click/blog/ -o /dev/null
           curl --fail --silent --show-error --retry 3 --retry-delay 2 https://ahp-experiment.click/academic/ -o /dev/null
@@ -71,3 +84,31 @@ jobs:
           ssh -i "$HOME/.ssh/deploy_key" "$USER@$HOST" \
             'sudo -n /opt/personal-site/ucloud-rollback.sh'
           exit 1
+
+  notify:
+    if: always() && needs.deploy.result == 'failure'
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Create failure notification
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const sha = context.sha.slice(0, 12)
+            const runUrl = `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`
+            const message = context.payload.head_commit?.message || 'manual dispatch'
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `[deployment failure] ${sha}`,
+              body: [
+                `The UCloud deployment failed for \`${context.sha}\`.`,
+                '',
+                `Commit: ${message}`,
+                `Run: ${runUrl}`,
+                '',
+                'The workflow attempted the configured rollback path. Check the run log and the public HTTPS smoke test before retrying.'
+              ].join('\n')
+            })
