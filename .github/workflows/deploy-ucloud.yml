@@ -1,0 +1,73 @@
+name: Deploy personal site to UCloud
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: personal-site-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v4
+
+      - name: Validate site files
+        run: |
+          test -s index.html
+          test -s blog/index.html
+          test -s academic/index.html
+          test -x ops/ucloud-deploy.sh
+          test -x ops/ucloud-rollback.sh
+
+      - name: Configure SSH
+        env:
+          DEPLOY_KEY: ${{ secrets.UCLOUD_DEPLOY_KEY }}
+          KNOWN_HOSTS: ${{ secrets.UCLOUD_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$DEPLOY_KEY" > "$HOME/.ssh/deploy_key"
+          printf '%s\n' "$KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/deploy_key" "$HOME/.ssh/known_hosts"
+
+      - name: Install remote deployment scripts
+        env:
+          HOST: ${{ secrets.UCLOUD_DEPLOY_HOST }}
+          USER: ${{ secrets.UCLOUD_DEPLOY_USER }}
+        run: |
+          scp -i "$HOME/.ssh/deploy_key" ops/ucloud-deploy.sh ops/ucloud-rollback.sh "$USER@$HOST:/tmp/"
+          ssh -i "$HOME/.ssh/deploy_key" "$USER@$HOST" \
+            'sudo -n install -m 755 /tmp/ucloud-deploy.sh /opt/personal-site/ucloud-deploy.sh && sudo -n install -m 755 /tmp/ucloud-rollback.sh /opt/personal-site/ucloud-rollback.sh && rm -f /tmp/ucloud-deploy.sh /tmp/ucloud-rollback.sh'
+
+      - name: Deploy release
+        env:
+          HOST: ${{ secrets.UCLOUD_DEPLOY_HOST }}
+          USER: ${{ secrets.UCLOUD_DEPLOY_USER }}
+        run: |
+          tar --exclude=.git -czf - . | ssh -i "$HOME/.ssh/deploy_key" "$USER@$HOST" \
+            "sudo -n /opt/personal-site/ucloud-deploy.sh '$GITHUB_SHA'"
+
+      - name: Verify public HTTPS endpoints
+        id: smoke
+        continue-on-error: true
+        run: |
+          curl --fail --silent --show-error --retry 3 --retry-delay 2 https://ahp-experiment.click/ -o /dev/null
+          curl --fail --silent --show-error --retry 3 --retry-delay 2 https://ahp-experiment.click/blog/ -o /dev/null
+          curl --fail --silent --show-error --retry 3 --retry-delay 2 https://ahp-experiment.click/academic/ -o /dev/null
+
+      - name: Roll back after failed smoke test
+        if: steps.smoke.outcome == 'failure'
+        env:
+          HOST: ${{ secrets.UCLOUD_DEPLOY_HOST }}
+          USER: ${{ secrets.UCLOUD_DEPLOY_USER }}
+        run: |
+          ssh -i "$HOME/.ssh/deploy_key" "$USER@$HOST" \
+            'sudo -n /opt/personal-site/ucloud-rollback.sh'
+          exit 1
